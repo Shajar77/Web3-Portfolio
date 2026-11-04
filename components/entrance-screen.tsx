@@ -202,3 +202,4 @@ export default function EntranceScreen({ onComplete }: EntranceScreenProps) {
     </div>
   )
 }
+
