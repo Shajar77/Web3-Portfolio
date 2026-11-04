@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
+import EntranceScreen from "@/components/entrance-screen"
 
 interface ProjectItem {
   id: string
@@ -166,6 +167,7 @@ export default function Home() {
   const [showScrollTop, setShowScrollTop] = useState(false)
   const [activeTab, setActiveTab] = useState<TerminalTab>("overview")
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const [siteRevealed, setSiteRevealed] = useState(false)
 
   useEffect(() => {
     setMounted(true)
@@ -199,6 +201,9 @@ export default function Home() {
 
   return (
     <>
+      {/* Modern Retro-Brutalist Entrance Boot Screen */}
+      <EntranceScreen onComplete={() => setSiteRevealed(true)} />
+
       {showScrollTop && (
         <button onClick={scrollToTop} className="scroll-to-top" aria-label="Scroll to top">
           <span className="scroll-arrow">↑</span>
@@ -206,7 +211,7 @@ export default function Home() {
       )}
 
       {/* Retro Navigation Header */}
-      <header>
+      <header className={siteRevealed ? "page-enter-header" : ""}>
         <div className="header-container">
           <a href="#" className="logo" style={{ textDecoration: "none" }}>
             SHAJAR.SYS
@@ -246,7 +251,7 @@ export default function Home() {
       <div className="container">
         {/* Hero Section */}
         <section className="hero">
-          <div className="hero-content">
+          <div className={`hero-content ${siteRevealed ? "page-enter-hero" : ""}`}>
             <p style={{ color: "var(--accent-retro)", marginBottom: "10px", fontWeight: 700 }}>
               {"[ EVM PROTOCOL INITIALIZED // SHAJAR_NODE.V6 ]"}
             </p>
@@ -269,7 +274,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="window-frame">
+          <div className={`window-frame ${siteRevealed ? "page-enter-window" : ""}`}>
             <div className="window-header">
               <span>SHAJAR_PORTRAIT.RAW</span>
               <div className="window-controls">
@@ -308,7 +313,7 @@ export default function Home() {
         </section>
 
         {/* Stats */}
-        <div className="stats-bar">
+        <div className={`stats-bar ${siteRevealed ? "page-enter-stats" : ""}`}>
           <div className="stat-item">
             <div className="stat-val">05+</div>
             <div className="stat-label">Years of Experience</div>
