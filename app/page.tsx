@@ -231,7 +231,7 @@ export default function Home() {
                 title={`Switch to ${isDark ? "light" : "dark"} mode`}
               >
                 <span className="theme-toggle-indicator">●</span>
-                <span>{mounted ? (isDark ? "CRT_DARK ☼" : "RETRO_LIGHT ☾") : "MODE: DARK"}</span>
+                <span>{mounted ? (isDark ? "CRT_DARK ☼" : "RETRO_LIGHT ☾") : "RETRO_LIGHT ☾"}</span>
               </button>
             </div>
           </div>
