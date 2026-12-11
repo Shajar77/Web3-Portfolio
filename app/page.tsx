@@ -223,7 +223,7 @@ export default function Home() {
         <header className={siteRevealed ? "page-enter-header" : ""}>
           <div className="header-container">
             <a href="#" className="logo" style={{ textDecoration: "none" }}>
-              SHAJAR.SYS
+              SHAJAR.WEB3
             </a>
             <nav className="nav-links desktop-nav" aria-label="Desktop navigation">
               <a href="#work">DEPLOYMENTS</a>

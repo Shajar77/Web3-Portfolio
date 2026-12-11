@@ -110,7 +110,7 @@ export default function EntranceScreen({ onComplete }: EntranceScreenProps) {
         <div className="window-header">
           <div className="entrance-header-left">
             <span className="entrance-pulsing-dot">●</span>
-            <span>SHAJAR.SYS // EVM_BOOT_SEQUENCE</span>
+            <span>SHAJAR.WEB3 // EVM_BOOT_SEQUENCE</span>
           </div>
           <div className="window-controls">
             <button
