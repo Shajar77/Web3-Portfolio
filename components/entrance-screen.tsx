@@ -181,7 +181,7 @@ export default function EntranceScreen({ onComplete }: EntranceScreenProps) {
           {/* Modal Footer */}
           <div className="entrance-footer">
             <span className="entrance-footer-identity">
-              SHAJAR ALI // SENIOR BLOCKCHAIN ARCHITECT
+              SHAJAR ALI // BLOCKCHAIN DEVELOPER
             </span>
             <button
               type="button"

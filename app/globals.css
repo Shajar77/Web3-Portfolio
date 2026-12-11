@@ -936,6 +936,31 @@ footer {
   line-height: 1.6;
 }
 
+.timeline-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.timeline-bullet-marker {
+  color: var(--accent-retro);
+  font-weight: 700;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+}
+
 .contact-panel {
   border: 2px solid var(--border-color);
   background: var(--surface);

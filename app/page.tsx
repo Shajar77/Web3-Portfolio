@@ -116,45 +116,54 @@ interface ExperienceItem {
   duration: string
   workMode: string
   logo: string
-  scope: string
+  highlights: string[]
   status: string
 }
 
 const TIMELINE: ExperienceItem[] = [
   {
-    role: "Web3 Developer",
+    role: "Creative Frontend Developer",
     company: "AHSANZ Digital",
     type: "Full-time",
-    period: "May 2026 - Present",
-    duration: "7 mos",
-    workMode: "On-site",
+    period: "May 2026 – Present",
+    duration: "8 mos",
+    workMode: "Remote",
     logo: "/logos/ahsanz-logo.png",
-    scope:
-      "Directing smart contract architecture, building secure enterprise-grade Web3 protocols, and designing institutional DeFi/RWA infrastructure. Leading end-to-end integration of secure EVM smart contracts with high-performance cryptographic interfaces.",
+    highlights: [
+      "Developed the official frontend web platform for the Afghanistan Premier League using React.js, Next.js, TypeScript, and GSAP.",
+      "Engineered responsive match schedules, team rosters, and tournament interfaces with smooth interactive animations and optimized performance.",
+      "Collaborated with backend teams to integrate REST APIs and real-time tournament data across desktop and mobile devices.",
+    ],
     status: "ACTIVE PROTOCOL",
   },
   {
-    role: "Full Stack Blockchain Developer",
+    role: "Blockchain Developer",
     company: "REDOYA",
     type: "Full-time",
-    period: "Mar 2025 - Apr 2026",
-    duration: "1 yr 2 mos",
+    period: "May 2025 – Apr 2026",
+    duration: "1 yr",
     workMode: "On-site",
     logo: "/logos/redoya-logo.png",
-    scope:
-      "Architecting gas-optimized Solidity smart contracts, building anime NFT marketplace protocols on Polygon, and authoring automated test suites with Hardhat and Foundry.",
+    highlights: [
+      "Developed, tested, and maintained Solidity smart contracts across EVM-compatible networks for production dApps including Clicks & Trades and Capital Club.",
+      "Engineered full-stack dApp architectures integrating smart contracts with React.js, Next.js, Node.js, and Web3 libraries.",
+      "Utilized Hardhat, Foundry, and OpenZeppelin standards to enforce contract security, optimize gas consumption, and streamline deployment pipelines.",
+    ],
     status: "COMPLETED PROTOCOL",
   },
   {
-    role: "Web3 Developer",
+    role: "Blockchain Developer",
     company: "SofTech USA",
-    type: "Part-time",
-    period: "Apr 2022 - Mar 2025",
-    duration: "3 yrs",
+    type: "Internship",
+    period: "Oct 2024 – Mar 2025",
+    duration: "6 mos",
     workMode: "On-site",
     logo: "/logos/softech-logo.png",
-    scope:
-      "Developing decentralized crowdfunding dApps, authoring custom ERC standards, integrating multi-chain wallets (MetaMask, WalletConnect), and connecting frontends to EVM JSON-RPC nodes.",
+    highlights: [
+      "Developed and deployed Solidity smart contracts for tokenization, crowdfunding, and decentralized applications on Ethereum and EVM ecosystems.",
+      "Built and integrated Web3 contract workflows using Hardhat and Remix while integrating Web3 wallet connectivity into frontend interfaces.",
+      "Collaborated with engineering teams using JavaScript and TypeScript to debug transactions and support smart contract testing.",
+    ],
     status: "ARCHIVED PROTOCOL",
   },
 ]
@@ -259,10 +268,10 @@ export default function Home() {
                   The <span>Web3 Guy</span>
                 </h1>
                 <p>
-                  A <strong>Senior Blockchain &amp; Web3 Architect</strong> with over <strong>5+ years</strong> of
-                  experience engineering decentralized protocols, battle-tested <strong>Solidity smart contracts</strong>,
-                  and institutional-grade dApps. Merging cryptographic security and gas optimization with pixel-perfect
-                  interactive execution. Based in Lahore, Pakistan.
+                  A <strong>Blockchain Developer &amp; Engineer</strong> with <strong>1+ year</strong> of production
+                  experience building secure <strong>Solidity smart contracts</strong>, DeFi applications, Real-World
+                  Assets (RWA), and interactive Web3 interfaces. Expertise across Ethereum, L2s, and EVM ecosystems
+                  paired with React, Next.js, TypeScript, and GSAP. Based in Lahore, Pakistan.
                 </p>
                 <div style={{ display: "flex", gap: "15px", flexWrap: "wrap", alignItems: "center" }}>
                   <a href="#work" className="btn-retro">
@@ -315,9 +324,9 @@ export default function Home() {
               {/* Stats */}
                 <div className={`stats-bar ${siteRevealed ? "page-enter-stats" : ""}`}>
                   <div className="stat-item">
-                    <div className="stat-val">05+</div>
-                    <div className="stat-label">Years of Experience</div>
-                    <p className="stat-desc">Production EVM &amp; Full-Stack Web3</p>
+                    <div className="stat-val">01+</div>
+                    <div className="stat-label">Year Full-Time</div>
+                    <p className="stat-desc">Smart Contracts, DeFi &amp; RWA</p>
                   </div>
                   <div className="stat-item">
                     <div className="stat-val">04+</div>
@@ -433,7 +442,7 @@ export default function Home() {
 
                 {/* Experience Section */}
                 <section id="journey">
-                  <h2 className="section-title">Experience // Production Logs</h2>
+                  <h2 className="section-title">Professional Experience // Production Logs</h2>
                   <div className="timeline-list">
                     {TIMELINE.map((item, idx) => (
                       <div className="timeline-item-retro" key={idx}>
@@ -463,7 +472,14 @@ export default function Home() {
                                 <span style={{ color: "var(--accent-retro)", fontWeight: 700 }}>{item.duration}</span>
                               </div>
                             </div>
-                            <p className="timeline-desc">{item.scope}</p>
+                            <ul className="timeline-bullets">
+                              {item.highlights.map((bullet, bIdx) => (
+                                <li key={bIdx}>
+                                  <span className="timeline-bullet-marker">[&gt;]</span>
+                                  <span>{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
                             <div style={{ marginTop: "14px", fontSize: "0.75rem", color: "var(--accent-retro)", fontWeight: 700 }}>
                               [ STATUS: {item.status} ]
                             </div>
@@ -550,19 +566,22 @@ export default function Home() {
                           <strong style={{ color: "var(--accent-retro)" }}>&gt; IDENTITY</strong>: SHAJAR ALI (The Web3 Guy)
                         </div>
                         <div className="output">
-                          <strong style={{ color: "var(--accent-retro)" }}>&gt; ROLE</strong>: Senior Blockchain Architect &amp; Smart Contract Engineer
+                          <strong style={{ color: "var(--accent-retro)" }}>&gt; ROLE</strong>: Blockchain Developer &amp; Creative Frontend Engineer
                         </div>
                         <div className="output">
-                          <strong style={{ color: "var(--accent-retro)" }}>&gt; SPECIALTY</strong>: Solidity Smart Contracts • DeFi Architecture • Real-World Asset (RWA) Terminals • High-Performance Web3 dApps
+                          <strong style={{ color: "var(--accent-retro)" }}>&gt; SPECIALTY</strong>: Solidity Smart Contracts • DeFi Protocols • RWA • Interactive Web3 Interfaces
                         </div>
                         <div className="output">
-                          <strong style={{ color: "var(--accent-retro)" }}>&gt; EXPERIENCE</strong>: 5+ Years of Production On-Chain &amp; Full-Stack Engineering
+                          <strong style={{ color: "var(--accent-retro)" }}>&gt; EXPERIENCE</strong>: 1+ Year Production Blockchain &amp; Full-Stack Web3 (Oct 2024 – Present)
+                        </div>
+                        <div className="output">
+                          <strong style={{ color: "var(--accent-retro)" }}>&gt; EDUCATION</strong>: BSCS — University of South Asia (2021 – 2025)
                         </div>
                         <div className="output">
                           <strong style={{ color: "var(--accent-retro)" }}>&gt; LOCATION</strong>: Lahore, Pakistan [PK] • Available Globally
                         </div>
                         <div className="output">
-                          <strong style={{ color: "var(--accent-retro)" }}>&gt; STATUS</strong>: <span style={{ color: "#00FF66" }}>● READY</span> // Open for Protocol Contracts, Architecture &amp; Senior Engineering
+                          <strong style={{ color: "var(--accent-retro)" }}>&gt; STATUS</strong>: <span style={{ color: "#00FF66" }}>● READY</span> // Open for Blockchain Engineering, Smart Contracts &amp; Web3 Roles
                         </div>
                       </div>
                     </div>
@@ -576,16 +595,16 @@ export default function Home() {
                       </div>
                       <div className="terminal-row" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                         <div className="output">
-                          <span style={{ color: "var(--accent-retro)", fontWeight: 700 }}>[SMART CONTRACTS]</span> Solidity, Foundry, Hardhat, EIP-712, OpenZeppelin, Yul
+                          <span style={{ color: "var(--accent-retro)", fontWeight: 700 }}>[BLOCKCHAIN]</span> Solidity, Ethereum, EVM, DeFi Protocols, NFTs (ERC-721 / ERC-1155), L2s, RWA
                         </div>
                         <div className="output">
-                          <span style={{ color: "var(--accent-retro)", fontWeight: 700 }}>[CLIENT &amp; WEB3]</span> Viem, Wagmi, Ethers.js, RainbowKit, The Graph, Alchemy, IPFS
+                          <span style={{ color: "var(--accent-retro)", fontWeight: 700 }}>[DEVELOPMENT]</span> Smart Contract Development, Web3 Integration, Foundry, Hardhat, OpenZeppelin
                         </div>
                         <div className="output">
-                          <span style={{ color: "var(--accent-retro)", fontWeight: 700 }}>[FRONTEND &amp; UI]</span> Next.js (App Router), React 19, TypeScript, Tailwind CSS, GSAP
+                          <span style={{ color: "var(--accent-retro)", fontWeight: 700 }}>[SECURITY]</span> Smart Contract Security, Gas Optimization, CEI Pattern, AccessControl
                         </div>
                         <div className="output">
-                          <span style={{ color: "var(--accent-retro)", fontWeight: 700 }}>[NETWORKS]</span> Ethereum Mainnet, Polygon L2, Arbitrum, Base, BSC
+                          <span style={{ color: "var(--accent-retro)", fontWeight: 700 }}>[FRONTEND]</span> React, Next.js, TypeScript, Tailwind CSS, Web3 UI Integration, GSAP
                         </div>
                       </div>
                     </div>
@@ -735,9 +754,6 @@ export default function Home() {
                           >
                             +92 321 1688059
                           </a>
-                          <p style={{ fontSize: "0.75rem", color: "var(--text-secondary)", marginTop: "4px" }}>
-                            *we&apos;re millennials and gen-z: please do not call us.
-                          </p>
                         </div>
 
                         <div className="contact-item">
@@ -844,7 +860,7 @@ export default function Home() {
                     <span className="badge-label">NODE:</span>
                     <span className="badge-highlight">SHAJAR.ETH</span>
                     <span className="badge-separator">→</span>
-                    <span className="badge-label">ARCHITECT:</span>
+                    <span className="badge-label">DEVELOPER:</span>
                     <span className="badge-highlight">SHAJAR ALI</span>
                     <span className="badge-separator">→</span>
                     <span className="badge-label">PROTOCOL STACK:</span>

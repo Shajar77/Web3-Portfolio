@@ -17,8 +17,8 @@ const _syne = Syne({
 })
 
 export const metadata: Metadata = {
-  title: "Shajar Ali — Senior Blockchain Architect & Smart Contract Engineer",
-  description: "Portfolio of Shajar Ali: Senior Blockchain Architect & Smart Contract Engineer with 5+ years of experience authoring battle-tested Solidity protocols, DeFi infrastructure, and high-performance Web3 dApps.",
+  title: "Shajar Ali — Blockchain Developer & Smart Contract Engineer",
+  description: "Portfolio of Shajar Ali: Blockchain Developer specializing in secure Solidity smart contracts, DeFi protocols, RWA, and interactive Web3 interfaces.",
   icons: {
     icon: [
       {
