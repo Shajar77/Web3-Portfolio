@@ -15,6 +15,8 @@ const BOOT_LOGS = [
   "CONSENSUS VALIDATED // ALL SYSTEMS ONLINE",
 ]
 
+const ENTRANCE_SEEN_KEY = "shajar_web3_entrance_seen"
+
 export default function EntranceScreen({ onComplete }: EntranceScreenProps) {
   const [progress, setProgress] = useState(0)
   const [logIndex, setLogIndex] = useState(0)
@@ -29,6 +31,12 @@ export default function EntranceScreen({ onComplete }: EntranceScreenProps) {
     setLogIndex(BOOT_LOGS.length - 1)
     setIsExiting(true)
 
+    try {
+      sessionStorage.setItem(ENTRANCE_SEEN_KEY, "1")
+    } catch {
+      // Ignore storage errors (e.g. private browsing restrictions)
+    }
+
     // Unlock body scroll
     if (typeof document !== "undefined") {
       document.body.style.overflow = ""
@@ -42,6 +50,17 @@ export default function EntranceScreen({ onComplete }: EntranceScreenProps) {
   }, [onComplete])
 
   useEffect(() => {
+    // Only show entrance loader once per browser session
+    try {
+      if (sessionStorage.getItem(ENTRANCE_SEEN_KEY) === "1") {
+        setIsDone(true)
+        onComplete?.()
+        return
+      }
+    } catch {
+      // Continue with animation if sessionStorage is unavailable
+    }
+
     // Lock body scroll while loader is active
     if (typeof document !== "undefined") {
       document.body.style.overflow = "hidden"

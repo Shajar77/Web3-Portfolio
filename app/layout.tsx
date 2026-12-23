@@ -17,8 +17,33 @@ const _syne = Syne({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://shajar-portfolio.vercel.app"),
   title: "Shajar Ali — Blockchain Developer & Smart Contract Engineer",
-  description: "Portfolio of Shajar Ali: Blockchain Developer specializing in secure Solidity smart contracts, DeFi protocols, RWA, and interactive Web3 interfaces.",
+  description:
+    "Portfolio of Shajar Ali: Blockchain Developer specializing in secure Solidity smart contracts, DeFi protocols, RWA, and interactive Web3 interfaces.",
+  openGraph: {
+    type: "website",
+    url: "https://shajar-portfolio.vercel.app",
+    title: "Shajar Ali — Blockchain Developer & Smart Contract Engineer",
+    description:
+      "Blockchain Developer building secure Solidity smart contracts, DeFi protocols, RWA systems, and interactive Web3 interfaces.",
+    siteName: "SHAJAR.WEB3",
+    images: [
+      {
+        url: "/shajar-hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Shajar Ali — Blockchain Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shajar Ali — Blockchain Developer & Smart Contract Engineer",
+    description:
+      "Blockchain Developer building secure Solidity smart contracts, DeFi protocols, RWA systems, and interactive Web3 interfaces.",
+    images: ["/shajar-hero.jpg"],
+  },
   icons: {
     icon: [
       {
@@ -45,7 +70,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${_spaceMono.variable} ${_syne.variable} font-sans antialiased`}>
+      <body className={`${_spaceMono.variable} ${_syne.variable} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}
         </ThemeProvider>
